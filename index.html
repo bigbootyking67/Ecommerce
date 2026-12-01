@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ecommerce</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            margin: 0;
+        }
+
+        header {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        main {
+            width: 80%;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input {
+            display: block;
+            width: 95%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            background: #333;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #555;
+        }
+    </style>
+
+    <script>
+        function aggiungiProdotto() {
+            let nome = document.getElementById("nome").value;
+            let prezzo = document.getElementById("prezzo").value;
+            let foto = document.getElementById("foto").value;
+
+            if (nome != "" && prezzo != "" && foto != "") {
+                let prods = JSON.parse(localStorage.getItem("prods"));
+
+                if (!Array.isArray(prods)) {
+                    prods = [];
+                }
+
+                let prod = {nome: nome, prezzo: prezzo, foto: foto};
+
+                prods.push(prod);
+
+                localStorage.setItem("prods", JSON.stringify(prods));
+
+                alert("Prodotto aggiunto!");
+
+                document.getElementById("nome").value = "";
+                document.getElementById("prezzo").value = "";
+                document.getElementById("foto").value = "";
+
+            } else {
+                alert("Riempi tutti gli input!");
+            }
+        }
+
+        function salvaProdotti() {
+            window.location.href = "prodotti.html";
+        }
+
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Ecommerce</h1>
+    </header>
+
+    <main>
+        <h2>Aggiungi prodotto</h2>
+        <input type="text" id="nome" placeholder="Nome prodotto">
+        <input type="number" id="prezzo" placeholder="Prezzo">
+        <input type="text" id="foto" placeholder="Foto prodotto">
+        <button onclick="aggiungiProdotto()">Aggiungi prodotto</button>
+        <button onclick="salvaProdotti()">Mostra prodotti</button>
+    </main>
+
+</body>
+</html>
